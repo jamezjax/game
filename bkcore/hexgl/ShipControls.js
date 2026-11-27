@@ -26,7 +26,7 @@ bkcore.hexgl.ShipControls = function(ctx)
 	this.airDrift = 0.1;
 	this.thrust = 0.01;
 	this.airBrake = 0.015;
-	this.maxSpeed = 1.6;
+	this.maxSpeed = 1.2;
 	this.boosterSpeed = 0.3;
 	this.boosterDecay = 0.01;
 	this.angularSpeed = 0.005;
@@ -575,8 +575,8 @@ bkcore.hexgl.ShipControls.prototype.update = function(dt)
 	this.rotation.y = this.angular;
 
 	this.speed = Math.max(0.0, Math.min(this.speed, this.maxSpeed));
-	if(this.speed + this.boost > 1.95)
-		this.boost = Math.max(0.0, 1.95 - this.speed);
+	if(this.speed + this.boost > 1.5)
+		this.boost = Math.max(0.0, 1.5 - this.speed);
 	this.speedRatio = this.speed / this.maxSpeed;
 	this.movement.z += this.speed * dt;
 
@@ -719,7 +719,7 @@ bkcore.hexgl.ShipControls.prototype.boosterCheck = function(dt)
 
 	if(color.r == 255 && color.g < 127 && color.b < 127) {
 		bkcore.Audio.play('boost');
-		this.boost = Math.min(this.boosterSpeed, Math.max(0.0, 1.95 - this.speed));
+		this.boost = Math.min(this.boosterSpeed, Math.max(0.0, 1.5 - this.speed));
 	}
 
 	this.movement.z += this.boost * dt;
@@ -878,7 +878,7 @@ bkcore.hexgl.ShipControls.prototype.heightCheck = function(dt)
 bkcore.hexgl.ShipControls.prototype.getRealSpeed = function(scale)
 {
 	return Math.round(
-		Math.min(1.95, (this.speed+this.boost))
+		Math.min(1.5, (this.speed+this.boost))
 		* (scale == undefined ? 1 : scale)
 	);
 };
