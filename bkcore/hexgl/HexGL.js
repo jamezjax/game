@@ -404,12 +404,12 @@ bkcore.hexgl.HexGL.prototype.tweakShipControls = function()
 	var c = this.components.shipControls;
 	if(this.difficulty == 1)
 	{
-		c.airResist = 0.015;
+		c.airResist = 0.02;
 		c.airDrift = 0.07;
-		c.thrust = 0.015;
-		c.airBrake = 0.02;
-		c.maxSpeed = 1.3;
-		c.boosterSpeed = 0.2;
+		c.thrust = 0.025;
+		c.airBrake = 0.025;
+		c.maxSpeed = 2.1;
+		c.boosterSpeed = 0.4;
 		c.boosterDecay = 0.007;
 		c.angularSpeed = 0.0140;
 		c.airAngularSpeed = 0.0165;
@@ -423,12 +423,12 @@ bkcore.hexgl.HexGL.prototype.tweakShipControls = function()
 	}
 	else if(this.difficulty == 0)
 	{
-		c.airResist = 0.01;
+		c.airResist = 0.015;
 		c.airDrift = 0.06;
-		c.thrust = 0.01;
-		c.airBrake = 0.015;
-		c.maxSpeed = 1.2;
-		c.boosterSpeed = 0.3;
+		c.thrust = 0.02;
+		c.airBrake = 0.02;
+		c.maxSpeed = 2.0;
+		c.boosterSpeed = 0.5;
 		c.boosterDecay = 0.007;
 		c.angularSpeed = 0.0125;
 		c.airAngularSpeed = 0.0135;
