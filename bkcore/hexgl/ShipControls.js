@@ -22,12 +22,12 @@ bkcore.hexgl.ShipControls = function(ctx)
 
 	this.epsilon = 0.00000001;
 	this.zero = new THREE.Vector3(0,0,0);
-	this.airResist = 0.02;
+	this.airResist = 0.01;
 	this.airDrift = 0.1;
-	this.thrust = 0.02;
-	this.airBrake = 0.02;
-	this.maxSpeed = 7.0;
-	this.boosterSpeed = this.maxSpeed * 0.2;
+	this.thrust = 0.01;
+	this.airBrake = 0.015;
+	this.maxSpeed = 1.6;
+	this.boosterSpeed = 0.3;
 	this.boosterDecay = 0.01;
 	this.angularSpeed = 0.005;
 	this.airAngularSpeed = 0.0065;
@@ -575,6 +575,8 @@ bkcore.hexgl.ShipControls.prototype.update = function(dt)
 	this.rotation.y = this.angular;
 
 	this.speed = Math.max(0.0, Math.min(this.speed, this.maxSpeed));
+	if(this.speed + this.boost > 1.95)
+		this.boost = Math.max(0.0, 1.95 - this.speed);
 	this.speedRatio = this.speed / this.maxSpeed;
 	this.movement.z += this.speed * dt;
 
@@ -717,7 +719,7 @@ bkcore.hexgl.ShipControls.prototype.boosterCheck = function(dt)
 
 	if(color.r == 255 && color.g < 127 && color.b < 127) {
 		bkcore.Audio.play('boost');
-		this.boost = this.boosterSpeed;
+		this.boost = Math.min(this.boosterSpeed, Math.max(0.0, 1.95 - this.speed));
 	}
 
 	this.movement.z += this.boost * dt;
@@ -876,7 +878,7 @@ bkcore.hexgl.ShipControls.prototype.heightCheck = function(dt)
 bkcore.hexgl.ShipControls.prototype.getRealSpeed = function(scale)
 {
 	return Math.round(
-		(this.speed+this.boost)
+		Math.min(1.95, (this.speed+this.boost))
 		* (scale == undefined ? 1 : scale)
 	);
 };
